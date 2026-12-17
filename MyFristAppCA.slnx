@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="Application/Application.csproj" />
+    <Project Path="Domain/Domain.csproj" />
+    <Project Path="Infrastructure/Infrastructure.csproj" />
+    <Project Path="MyAppApi/MyAppApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="Application.UnitTests/Application.UnitTests.csproj" Id="08f75ad2-74e0-4f3f-b444-66212a47fc00" />
+    <Project Path="Architecture.Tests/Architecture.Tests.csproj" Id="3edf660d-e0da-458c-841a-a6b06afd3244" />
+    <Project Path="Domain.UnitTests/Domain.UnitTests.csproj" Id="53678193-f93d-4119-8d3f-d996ad8a7e69" />
+  </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>
