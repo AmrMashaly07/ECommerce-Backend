@@ -2,9 +2,9 @@
 using FluentValidation;
 using MediatR;
 
-namespace Application.Validation;
+namespace Application.Behavior;
 
-internal class ValidationPiplineBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : IRequest<TResponse>
+public class ValidationPiplineBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : IRequest<TResponse>
     where TResponse : Result
 {
     private readonly IEnumerable<IValidator<TRequest>>? _validators;

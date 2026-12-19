@@ -1,5 +1,5 @@
 ﻿
-using Application.Validation;
+using Application.Behavior;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,6 +21,7 @@ namespace Application
 
             .AsImplementedInterfaces()
             .WithScopedLifetime());
+            services.AddScoped(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
             services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationPiplineBehavior<,>));
             return services;
 

@@ -3,3 +3,8 @@ appsettings.Development.json
 bin/
 obj/
 .vs/
+*.mdf
+*.ldf
+MyAppApi/logs/
+**/logs
+*.log

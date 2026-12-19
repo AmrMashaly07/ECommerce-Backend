@@ -2,6 +2,7 @@ using Application;
 using Infrastructure;
 using MyAppApi.Middelwares;
 using Scalar.AspNetCore;
+using Serilog;
 var builder = WebApplication.CreateBuilder(args);
 
 
@@ -12,7 +13,8 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-
+builder.Host.UseSerilog((context, configration) =>
+configration.ReadFrom.Configuration(context.Configuration));
 var app = builder.Build();
 
 
@@ -24,6 +26,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseMiddleware<GlobalExceptionHandlermiddelware>();
+app.UseSerilogRequestLogging();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
