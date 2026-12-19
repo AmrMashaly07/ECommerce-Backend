@@ -8,3 +8,7 @@ obj/
 MyAppApi/logs/
 **/logs
 *.log
+containers/Database/
+*.mdf
+*.ldf
+*.ndf
